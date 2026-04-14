@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Appointment Service - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+        nav { background: #0d1b2e; padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #14b8a6; box-shadow: 0 2px 20px rgba(20,184,166,0.15); }
+        .nav-brand { font-size: 1.4rem; font-weight: 700; color: #14b8a6; letter-spacing: 0.5px; }
+        .nav-brand span { color: #fff; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav ul a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; padding: 0.4rem 0.8rem; border-radius: 6px; }
+        nav ul a:hover { color: #14b8a6; background: rgba(20,184,166,0.1); }
+
+        .hero { padding: 3rem 2rem 1.5rem; text-align: center; }
+        .hero h1 { font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+        .hero h1 span { color: #14b8a6; }
+        .hero p { color: #64748b; font-size: 1rem; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+        .card { background: #1e293b; border-radius: 16px; padding: 2rem; text-align: center; border: 1px solid #2d3748; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer; text-decoration: none; display: block; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(20,184,166,0.2); border-color: #14b8a6; }
+        .card-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+        .card h3 { font-size: 1.15rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+        .card p { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+        .card.teal { border-top: 3px solid #14b8a6; }
+        .card.blue { border-top: 3px solid #3b82f6; }
+        .card.purple { border-top: 3px solid #8b5cf6; }
+        .card.orange { border-top: 3px solid #f59e0b; }
+        .card.green { border-top: 3px solid #22c55e; }
+
+        .info-banner { margin: 0 2rem 1rem; background: rgba(20,184,166,0.08); border: 1px solid rgba(20,184,166,0.25); border-radius: 10px; padding: 1rem 1.5rem; font-size: 0.88rem; color: #94a3b8; }
+        .info-banner strong { color: #14b8a6; }
+
+        .stats-row { display: flex; justify-content: center; gap: 2rem; padding: 0 2rem 2rem; flex-wrap: wrap; }
+        .stat-chip { background: #1e293b; border: 1px solid #2d3748; border-radius: 30px; padding: 0.6rem 1.4rem; font-size: 0.9rem; color: #94a3b8; }
+        .stat-chip span { color: #14b8a6; font-weight: 600; }
+
+        footer { text-align: center; padding: 2rem; color: #334155; font-size: 0.8rem; border-top: 1px solid #1e293b; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="nav-brand"><span>Hospital</span>MS · Appointment Service</div>
+    <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/appointments">All Appointments</a></li>
+        <li><a href="/appointments/add">Book Appointment</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h1>Appointment <span>Management</span> Dashboard</h1>
+    <p>Schedule and manage patient appointments — running on port 8083</p>
+</div>
+
+<div class="info-banner">
+    <strong>Inter-Service Communication:</strong> This service fetches doctor details from Doctor Service (port 8082) via RestTemplate to display doctor names on appointment records.
+</div>
+
+<div class="cards-grid">
+    <a href="/appointments/add" class="card teal">
+        <div class="card-icon">📅</div>
+        <h3>Book Appointment</h3>
+        <p>Schedule a new appointment with a doctor. Doctor list is fetched from Doctor Service.</p>
+    </a>
+    <a href="/appointments" class="card blue">
+        <div class="card-icon">📋</div>
+        <h3>View All Appointments</h3>
+        <p>Browse all scheduled appointments with assigned doctor names resolved via API call.</p>
+    </a>
+    <a href="/appointments?keyword=" class="card purple">
+        <div class="card-icon">🔍</div>
+        <h3>Search Appointments</h3>
+        <p>Search by appointment number, type, date, or description.</p>
+    </a>
+    <a href="/h2-console" class="card orange" target="_blank">
+        <div class="card-icon">🗄️</div>
+        <h3>H2 Database Console</h3>
+        <p>Access the in-memory H2 database console for direct SQL queries.</p>
+    </a>
+    <a href="http://localhost:8082/" class="card green" target="_blank">
+        <div class="card-icon">👨‍⚕️</div>
+        <h3>Doctor Service</h3>
+        <p>Open Doctor Service (port 8082) to manage doctors used in appointments.</p>
+    </a>
+</div>
+
+<div class="stats-row">
+    <div class="stat-chip">Service Port: <span>8083</span></div>
+    <div class="stat-chip">Database: <span>appointmentdb (H2)</span></div>
+    <div class="stat-chip">Doctor API: <span>localhost:8082</span></div>
+    <div class="stat-chip">Status: <span>Running</span></div>
+</div>
+
+<footer>Hospital Management System &mdash; Appointment Service &copy; 2024</footer>
+</body>
+</html>

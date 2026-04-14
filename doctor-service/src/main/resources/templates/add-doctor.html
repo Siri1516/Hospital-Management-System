@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Doctor Service - Add Doctor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+        nav { background: #0d1b2e; padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #14b8a6; box-shadow: 0 2px 20px rgba(20,184,166,0.15); }
+        .nav-brand { font-size: 1.4rem; font-weight: 700; color: #14b8a6; }
+        .nav-brand span { color: #fff; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav ul a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0.8rem; border-radius: 6px; }
+        nav ul a:hover { color: #14b8a6; background: rgba(20,184,166,0.1); }
+
+        .form-wrapper { max-width: 680px; margin: 2.5rem auto; padding: 0 1rem; }
+        .form-card { background: #1e293b; border-radius: 16px; padding: 2.5rem; border: 1px solid #2d3748; }
+        .form-card h2 { font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+        .form-card h2 span { color: #14b8a6; }
+        .form-card .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 0.82rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+        input { padding: 0.7rem 1rem; background: #0f172a; border: 1px solid #2d3748; border-radius: 8px; color: #e2e8f0; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+        input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,0.1); }
+        input::placeholder { color: #475569; }
+
+        .form-actions { display: flex; gap: 1rem; margin-top: 1.8rem; }
+        .btn { display: inline-block; padding: 0.75rem 1.8rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-teal { background: #14b8a6; color: #0f172a; }
+        .btn-teal:hover { background: #0d9488; }
+        .btn-ghost { background: transparent; color: #94a3b8; border: 1px solid #2d3748; }
+        .btn-ghost:hover { border-color: #14b8a6; color: #14b8a6; }
+        .divider { height: 1px; background: #2d3748; margin: 1.5rem 0; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="nav-brand"><span>Hospital</span>MS · Doctor Service</div>
+    <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/doctors">All Doctors</a></li>
+        <li><a href="/doctors/add">Add Doctor</a></li>
+    </ul>
+</nav>
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2>Add <span>New Doctor</span></h2>
+        <p class="subtitle">Fill in the doctor details below to register a new record.</p>
+        <div class="divider"></div>
+
+        <form th:action="@{/doctors/add}" th:object="${doctor}" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="doctors_name">Full Name</label>
+                    <input type="text" id="doctors_name" th:field="*{doctors_name}" placeholder="Dr. Jane Smith" required/>
+                </div>
+                <div class="form-group">
+                    <label for="doctors_username">Username</label>
+                    <input type="text" id="doctors_username" th:field="*{doctors_username}" placeholder="dr.janesmith" required/>
+                </div>
+                <div class="form-group">
+                    <label for="doctors_email">Email Address</label>
+                    <input type="email" id="doctors_email" th:field="*{doctors_email}" placeholder="jane@hospital.com" required/>
+                </div>
+                <div class="form-group">
+                    <label for="doctors_mobile">Mobile Number</label>
+                    <input type="text" id="doctors_mobile" th:field="*{doctors_mobile}" placeholder="+1 234 567 8900"/>
+                </div>
+                <div class="form-group">
+                    <label for="doctors_password">Password</label>
+                    <input type="password" id="doctors_password" th:field="*{doctors_password}" placeholder="••••••••" required/>
+                </div>
+                <div class="form-group full">
+                    <label for="doctors_address">Address</label>
+                    <input type="text" id="doctors_address" th:field="*{doctors_address}" placeholder="456 Hospital Ave, City, Country"/>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-teal">Save Doctor</button>
+                <a href="/doctors" class="btn btn-ghost">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
